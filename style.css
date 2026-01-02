@@ -1,0 +1,297 @@
+/* PlastiVerify India Demo - Styles */
+
+:root {
+    --primary-green: #10B981;
+    --secondary-green: #059669;
+    --warning-yellow: #F59E0B;
+    --danger-red: #EF4444;
+    --light-bg: #F9FAFB;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: #f8f9fa;
+}
+
+/* Phone Frame */
+.phone-frame {
+    background: #000;
+    border-radius: 30px;
+    padding: 20px 10px;
+    margin: 0 auto 20px;
+    max-width: 300px;
+    position: relative;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+.phone-header {
+    background: #000;
+    padding: 5px 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    font-size: 12px;
+    border-top-left-radius: 25px;
+    border-top-right-radius: 25px;
+}
+
+.phone-notch {
+    width: 100px;
+    height: 20px;
+    background: #000;
+    border-bottom-left-radius: 15px;
+    border-bottom-right-radius: 15px;
+    margin: 0 auto;
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.phone-screen {
+    background: white;
+    min-height: 500px;
+    border-radius: 20px;
+    padding: 20px;
+    margin-top: 10px;
+}
+
+.phone-footer {
+    text-align: center;
+    padding: 10px;
+}
+
+.phone-home-button {
+    width: 40px;
+    height: 40px;
+    background: #333;
+    border-radius: 50%;
+    margin: 0 auto;
+    border: 3px solid #444;
+}
+
+/* Stat Cards */
+.stat-card {
+    text-align: center;
+    padding: 15px;
+    border-radius: 10px;
+    background: var(--light-bg);
+    border: 1px solid #e5e7eb;
+}
+
+.stat-number {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-green);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+.ai-stat {
+    text-align: center;
+    padding: 10px;
+}
+
+.ai-stat-number {
+    font-size: 32px;
+    font-weight: bold;
+    color: var(--primary-green);
+}
+
+.ai-stat-label {
+    font-size: 12px;
+    color: #6b7280;
+}
+
+/* Trust Meter */
+.trust-meter {
+    width: 100px;
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    display: inline-block;
+    margin-left: 10px;
+    vertical-align: middle;
+}
+
+.trust-fill {
+    height: 100%;
+    background: var(--primary-green);
+    border-radius: 4px;
+    width: 0%;
+    transition: width 0.5s ease;
+}
+
+/* Simple Map */
+.simple-map {
+    height: 200px;
+    background: #e0f2fe;
+    border-radius: 10px;
+    position: relative;
+    margin: 10px 0;
+    border: 1px solid #bae6fd;
+}
+
+.map-dot {
+    position: absolute;
+    font-size: 40px;
+    color: var(--primary-green);
+    cursor: pointer;
+    animation: pulse 2s infinite;
+}
+
+.map-dot:hover {
+    color: var(--secondary-green);
+}
+
+@keyframes pulse {
+    0% { opacity: 0.7; }
+    50% { opacity: 1; }
+    100% { opacity: 0.7; }
+}
+
+/* Accuracy Chart */
+.accuracy-chart {
+    display: flex;
+    height: 150px;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding: 20px 0;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.accuracy-bar {
+    width: 40px;
+    background: linear-gradient(to top, var(--primary-green), var(--secondary-green));
+    border-radius: 5px 5px 0 0;
+    position: relative;
+    color: white;
+    text-align: center;
+    font-size: 12px;
+    padding-top: 5px;
+}
+
+.accuracy-bar::after {
+    content: attr(data-month);
+    position: absolute;
+    top: -25px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 11px;
+    color: #6b7280;
+    white-space: nowrap;
+}
+
+/* AI Analysis Animation */
+.ai-analysis-step {
+    padding: 10px;
+    margin: 5px 0;
+    border-left: 3px solid var(--primary-green);
+    background: #f0fdf4;
+    border-radius: 5px;
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from { opacity: 0; transform: translateX(-10px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+/* Status Badges */
+.status-badge {
+    padding: 4px 8px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.status-approved {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.status-review {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.status-fraud {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+/* Confidence Meter */
+.confidence-meter {
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 3px;
+    overflow: hidden;
+    margin: 5px 0;
+}
+
+.confidence-fill {
+    height: 100%;
+    border-radius: 3px;
+    transition: width 0.5s ease;
+}
+
+/* Demo Controls */
+.demo-controls {
+    position: sticky;
+    top: 56px; /* Below navbar */
+    z-index: 1000;
+}
+
+/* Card Headers */
+.card-header {
+    font-weight: 600;
+}
+
+/* Table Styling */
+.table-hover tbody tr:hover {
+    background-color: rgba(16, 185, 129, 0.05);
+}
+
+/* India Features */
+.india-features {
+    margin-top: 10px;
+}
+
+.badge {
+    padding: 5px 10px;
+    font-weight: normal;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .phone-frame {
+        max-width: 250px;
+    }
+    
+    .phone-screen {
+        min-height: 400px;
+    }
+    
+    .stat-number {
+        font-size: 18px;
+    }
+}
+
+/* Print Styles for Certificate */
+@media print {
+    .demo-controls,
+    .navbar,
+    footer {
+        display: none !important;
+    }
+    
+    .card {
+        border: none !important;
+        box-shadow: none !important;
+    }
+}

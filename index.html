@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PlastiVerify India - AI-Powered Plastic Credit Verification</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <span class="logo-icon">🌱</span>
+                <span class="fw-bold text-success">PlastiVerify</span>
+                <span class="text-muted">India</span>
+            </a>
+            <div class="d-flex align-items-center">
+                <span class="badge bg-success me-3">Demo Mode</span>
+                <button class="btn btn-sm btn-outline-secondary" onclick="toggleLanguage()">
+                    <i class="fas fa-language"></i> हिन्दी
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Demo Controls -->
+    <div class="demo-controls bg-light py-2 border-bottom">
+        <div class="container d-flex justify-content-center flex-wrap gap-2">
+            <button class="btn btn-sm btn-success" onclick="runDemo('normal')">
+                <i class="fas fa-check-circle"></i> Normal Submission
+            </button>
+            <button class="btn btn-sm btn-warning" onclick="runDemo('suspicious')">
+                <i class="fas fa-exclamation-triangle"></i> Suspicious Case
+            </button>
+            <button class="btn btn-sm btn-danger" onclick="runDemo('fraud')">
+                <i class="fas fa-user-secret"></i> Fraud Detection
+            </button>
+            <button class="btn btn-sm btn-info" onclick="runDemo('override')">
+                <i class="fas fa-hand-paper"></i> Human Override
+            </button>
+            <button class="btn btn-sm btn-secondary" onclick="resetDemo()">
+                <i class="fas fa-redo"></i> Reset Demo
+            </button>
+        </div>
+    </div>
+
+    <div class="container-fluid mt-4">
+        <div class="row g-4">
+            <!-- Left Column: Waste Picker View -->
+            <div class="col-lg-3">
+                <div class="card h-100 border-success">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-user-circle"></i> Waste Picker View
+                            <small class="float-end">Mobile Simulation</small>
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <!-- Phone Frame -->
+                        <div class="phone-frame">
+                            <div class="phone-header">
+                                <div class="phone-notch"></div>
+                                <div class="phone-time">10:15 AM</div>
+                                <div class="phone-battery">84%</div>
+                            </div>
+                            
+                            <div class="phone-screen" id="pickerScreen">
+                                <!-- Content will be filled by JavaScript -->
+                                <div class="text-center py-5">
+                                    <i class="fas fa-mobile-alt fa-3x text-muted mb-3"></i>
+                                    <p>Waste Picker App</p>
+                                    <button class="btn btn-success" onclick="startPickerSubmission()">
+                                        Start Demo Submission
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <div class="phone-footer">
+                                <div class="phone-home-button"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Stats -->
+                        <div class="mt-3">
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Today's Earnings:</span>
+                                <strong class="text-success" id="todayEarnings">₹0</strong>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span>Trust Score:</span>
+                                <div>
+                                    <span id="trustScore">0</span>/100
+                                    <div class="trust-meter">
+                                        <div class="trust-fill" id="trustFill"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Middle Column: Corporate & Admin Views -->
+            <div class="col-lg-6">
+                <!-- Corporate View -->
+                <div class="card mb-4">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-building"></i> Corporate Buyer Dashboard
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <div class="stat-card">
+                                    <div class="stat-number" id="plasticOffset">0</div>
+                                    <div class="stat-label">kg Plastic Offset</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-card">
+                                    <div class="stat-number" id="moneyToPickers">₹0</div>
+                                    <div class="stat-label">to Waste Pickers</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-card">
+                                    <div class="stat-number" id="creditsPurchased">0</div>
+                                    <div class="stat-label">Credits Purchased</div>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="stat-card">
+                                    <div class="stat-number" id="co2Saved">0</div>
+                                    <div class="stat-label">CO₂ Saved (tons)</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h6><i class="fas fa-map-marker-alt"></i> Impact Map</h6>
+                                        <div class="simple-map">
+                                            <div class="map-dot" style="top: 30%; left: 40%;" title="Pune: 320kg">•</div>
+                                            <div class="map-dot" style="top: 40%; left: 45%;" title="Mumbai: 450kg">•</div>
+                                            <div class="map-dot" style="top: 35%; left: 55%;" title="Delhi: 280kg">•</div>
+                                            <div class="map-dot" style="top: 50%; left: 48%;" title="Bangalore: 210kg">•</div>
+                                            <div class="map-dot" style="top: 60%; left: 52%;" title="Chennai: 180kg">•</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="card h-100">
+                                    <div class="card-body">
+                                        <h6><i class="fas fa-shopping-cart"></i> Buy Credits</h6>
+                                        <div class="mb-3">
+                                            <label class="form-label">Select Package:</label>
+                                            <select class="form-select" id="creditPackage">
+                                                <option value="100">100 credits - ₹5,000</option>
+                                                <option value="500">500 credits - ₹22,500</option>
+                                                <option value="1000">1000 credits - ₹40,000</option>
+                                            </select>
+                                        </div>
+                                        <button class="btn btn-primary w-100" onclick="buyCredits()">
+                                            <i class="fas fa-credit-card"></i> Purchase Credits
+                                        </button>
+                                        <div id="purchaseResult" class="mt-3" style="display: none;">
+                                            <div class="alert alert-success">
+                                                <i class="fas fa-check-circle"></i> Purchase Successful!
+                                                <button class="btn btn-sm btn-outline-success float-end" onclick="downloadCertificate()">
+                                                    <i class="fas fa-download"></i> Download Certificate
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Admin View -->
+                <div class="card">
+                    <div class="card-header bg-warning">
+                        <h5 class="mb-0">
+                            <i class="fas fa-user-shield"></i> NGO/Admin Verification Dashboard
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="badge bg-secondary">
+                                <i class="fas fa-clock"></i> Pending Review: <span id="pendingCount">2</span>
+                            </div>
+                            <div class="badge bg-success ms-2">
+                                <i class="fas fa-check-circle"></i> Approved Today: <span id="approvedCount">0</span>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Picker</th>
+                                        <th>Type</th>
+                                        <th>Weight</th>
+                                        <th>AI Suggestion</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="submissionTable">
+                                    <!-- Rows will be populated by JavaScript -->
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div id="aiReport" class="mt-3" style="display: none;">
+                            <div class="card">
+                                <div class="card-header bg-info text-white">
+                                    <h6 class="mb-0">
+                                        <i class="fas fa-robot"></i> AI Analysis Report
+                                        <button class="btn btn-sm btn-light float-end" onclick="closeAIReport()">
+                                            <i class="fas fa-times"></i>
+                                        </button>
+                                    </h6>
+                                </div>
+                                <div class="card-body">
+                                    <div id="reportContent">
+                                        <!-- AI report content will go here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Transparency & Stats -->
+            <div class="col-lg-3">
+                <!-- Transparency View -->
+                <div class="card mb-4">
+                    <div class="card-header bg-info text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-eye"></i> Public Transparency
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="text-center mb-4">
+                            <h2 id="totalPlastic">0</h2>
+                            <p class="text-muted">Total Plastic Collected (kg)</p>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-6">
+                                <div class="text-center">
+                                    <h4 id="totalPickers">0</h4>
+                                    <small>Pickers Onboarded</small>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-center">
+                                    <h4 id="totalMoney">₹0</h4>
+                                    <small>Money Distributed</small>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <h6><i class="fas fa-search"></i> Verify Transaction</h6>
+                            <div class="input-group">
+                                <input type="text" class="form-control" placeholder="Enter ID (e.g., PV7821)" id="verifyId">
+                                <button class="btn btn-outline-info" onclick="verifyTransaction()">
+                                    <i class="fas fa-search"></i>
+                                </button>
+                            </div>
+                            <div id="verifyResult" class="mt-2" style="display: none;">
+                                <!-- Verification result will go here -->
+                            </div>
+                        </div>
+                        
+                        <div class="rates-table">
+                            <h6><i class="fas fa-rupee-sign"></i> Today's Rates</h6>
+                            <table class="table table-sm">
+                                <tr><td>PET Bottles</td><td class="text-end">₹22/kg</td></tr>
+                                <tr><td>HDPE Containers</td><td class="text-end">₹20/kg</td></tr>
+                                <tr><td>LDPE Bags</td><td class="text-end">₹12/kg</td></tr>
+                                <tr><td>Mixed Plastic</td><td class="text-end">₹15/kg</td></tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI Stats -->
+                <div class="card">
+                    <div class="card-header bg-dark text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-brain"></i> AI Performance
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <div class="ai-stat">
+                                <div class="ai-stat-number" id="aiProcessed">0</div>
+                                <div class="ai-stat-label">Submissions Processed Today</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <h6>AI Accuracy Over Time</h6>
+                            <div class="accuracy-chart">
+                                <div class="accuracy-bar" style="height: 65%;" data-month="Month 1">65%</div>
+                                <div class="accuracy-bar" style="height: 78%;" data-month="Month 2">78%</div>
+                                <div class="accuracy-bar" style="height: 85%;" data-month="Month 3">85%</div>
+                                <div class="accuracy-bar" style="height: 92%;" data-month="Now">92%</div>
+                            </div>
+                            <div class="text-center small text-muted">vs Human Verification</div>
+                        </div>
+                        
+                        <div class="mt-3">
+                            <div class="alert alert-success">
+                                <i class="fas fa-history"></i> 
+                                <strong>42 hours</strong> of manual work saved today
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="mt-4 py-3 bg-light border-top">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6">
+                    <h6>🌱 PlastiVerify India</h6>
+                    <p class="small text-muted">AI-powered plastic credit verification for a cleaner India.</p>
+                    <div class="india-features">
+                        <span class="badge bg-light text-dark me-1"><i class="fas fa-mobile-alt"></i> Works on basic phones</span>
+                        <span class="badge bg-light text-dark me-1"><i class="fab fa-whatsapp"></i> WhatsApp support</span>
+                        <span class="badge bg-light text-dark me-1"><i class="fas fa-rupee-sign"></i> UPI payments</span>
+                        <span class="badge bg-light text-dark"><i class="fas fa-file-invoice"></i> CSR 2% ready</span>
+                    </div>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p class="small text-muted">
+                        <em>This is a demonstration system. Real system processes 10,000+ submissions daily with computer vision AI.</em>
+                    </p>
+                    <button class="btn btn-sm btn-outline-secondary" onclick="showAbout()">
+                        <i class="fas fa-info-circle"></i> About This Demo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script src="demo.js"></script>
+</body>
+</html>
